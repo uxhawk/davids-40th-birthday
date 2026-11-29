@@ -69,21 +69,15 @@ export const site = {
     ] satisfies TimelineDay[],
   },
 
-  // Placeholder sections for the home page.
-  sections: [
-    {
-      title: "Getting there",
-      body: "Fly into Marrakech (RAK). We drive down to Taghazout together on the 15th. Details to follow.",
-    },
-    {
-      title: "Where to stay",
-      body: "We're going for this vibe. Depending on how many people RSVP, I'll book accommodation in both Marrakech and Taghazout. It'll be something like one of these:",
-      links: [
-        { label: "Example stay 1", href: "https://www.airbnb.com/rooms/1393914233392348049" },
-        { label: "Example stay 2", href: "https://www.airbnb.com/rooms/49562196" },
-      ],
-    },
-  ] as { title: string; body: string; links?: { label: string; href: string }[] }[],
+  // Accommodation card. Its photos are listed in src/content/stay-photos.ts.
+  stay: {
+    title: "Where We'll Stay",
+    body: "We're going for this vibe. Depending on how many people RSVP, I'll book accommodation in both Marrakech and Taghazout. It'll be something like one of these:",
+    links: [
+      { label: "Example stay 1", href: "https://www.airbnb.com/rooms/1393914233392348049" },
+      { label: "Example stay 2", href: "https://www.airbnb.com/rooms/49562196" },
+    ],
+  },
 
   // Video shown on the home page (the part of a YouTube link after "youtu.be/").
   video: { youtubeId: "CkPJ5J52UZM", title: "Watch" },

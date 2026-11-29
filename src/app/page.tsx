@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Countdown } from "@/components/countdown";
 import { HeroSkyline } from "@/components/hero-skyline";
+import { PhotoGallery } from "@/components/photo-gallery";
 import { Timeline } from "@/components/timeline";
 import { VideoEmbed } from "@/components/video-embed";
 import { rsvpIsOpen, site } from "@/content/site";
+import { stayPhotos } from "@/content/stay-photos";
 
 export const dynamic = "force-dynamic";
 
@@ -72,23 +74,22 @@ export default function Home() {
                 <h3 className="display text-xl text-sun">{site.plan.title}</h3>
                 <Timeline days={site.plan.days} />
               </article>
-              {site.sections.map((s) => (
-                <article key={s.title} className="card !bg-night">
-                  <h3 className="display text-xl text-sun">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-cream/90">{s.body}</p>
-                  {s.links && (
-                    <ul className="mt-3 space-y-2 text-sm">
-                      {s.links.map((link) => (
-                        <li key={link.href}>
-                          <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">
-                            {link.label} ↗
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </article>
-              ))}
+              <article className="card !bg-night sm:col-span-2">
+                <h3 className="display text-xl text-sun">{site.stay.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/90">{site.stay.body}</p>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                  {site.stay.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4">
+                  <PhotoGallery photos={stayPhotos} />
+                </div>
+              </article>
             </div>
           </section>
 
