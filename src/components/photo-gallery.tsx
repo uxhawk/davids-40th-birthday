@@ -81,11 +81,10 @@ export function PhotoGallery({ photos }: { photos: Photo[] }) {
               />
             </div>
 
-            <div className="flex items-center justify-center gap-6 px-4 pb-5">
+            <div className="flex items-center justify-center gap-10 px-4 pb-5">
               <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="viewer-btn">
                 <ChevronLeft className="size-6" />
               </button>
-              <p className="min-w-0 flex-1 text-center text-sm text-cream/90">{current.alt}</p>
               <button type="button" onClick={() => step(1)} aria-label="Next photo" className="viewer-btn">
                 <ChevronRight className="size-6" />
               </button>
