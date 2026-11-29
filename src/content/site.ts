@@ -4,12 +4,12 @@ import type { TimelineDay } from "@/components/timeline";
 
 export const site = {
   title: "David's 40th",
-  tagline: "Nine days of sun, surf and tagine on the Moroccan coast.",
+  tagline: "Eight days of sun, surf and tagine on the Moroccan coast.",
   host: "David",
   country: "Morocco",
-  dateLabel: "November 13–21, 2027",
+  dateLabel: "November 13–20, 2027",
   start: new Date("2027-11-13T00:00:00Z"),
-  end: new Date("2027-11-21T23:59:59Z"),
+  end: new Date("2027-11-20T23:59:59Z"),
 
   rsvpDeadlineLabel: "March 31, 2027",
   // End of March 31 "anywhere on Earth", so nobody is locked out early by timezone.

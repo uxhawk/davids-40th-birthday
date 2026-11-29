@@ -1,6 +1,6 @@
 # David's 40th · Morocco 2027
 
-Invite-only RSVP site for David's 40th birthday in Taghazout, Morocco (November 13–21, 2027).
+Invite-only RSVP site for David's 40th birthday in Marrakech and Taghazout, Morocco (November 13–20, 2027).
 
 ## What's here
 
