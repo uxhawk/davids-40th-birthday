@@ -92,7 +92,6 @@ export function HeroSkyline({ className }: { className?: string }) {
           </g>
           <Palm x={30} y={BASE - 52} h={62} s={0.9} />
           <Palm x={384} y={BASE - 40} h={56} s={0.8} />
-          <Palm x={226} y={BASE - 48} h={50} s={0.7} />
 
           {/* Windows and doors */}
           <Arch x={77} y={170} w={10} h={22} />
@@ -120,7 +119,7 @@ export function HeroSkyline({ className }: { className?: string }) {
         </mask>
       </defs>
 
-      <circle cx="200" cy="196" r="158" fill="none" stroke="url(#sky-fill)" strokeWidth="5" mask="url(#sky-sun)" />
+      <circle cx="200" cy="200" r="172" fill="none" stroke="url(#sky-fill)" strokeWidth="5" mask="url(#sky-sun)" />
       <rect width="400" height="400" fill="url(#sky-fill)" mask="url(#sky-shape)" />
     </svg>
   );
