@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Countdown } from "@/components/countdown";
 import { HeroSkyline } from "@/components/hero-skyline";
-import { LocationMap } from "@/components/location-map";
+import { PhotoGallery } from "@/components/photo-gallery";
 import { Timeline } from "@/components/timeline";
+import { VideoEmbed } from "@/components/video-embed";
 import { rsvpIsOpen, site } from "@/content/site";
+import { stayPhotos } from "@/content/stay-photos";
 
 export const dynamic = "force-dynamic";
 
@@ -72,30 +74,37 @@ export default function Home() {
                 <h3 className="display text-xl text-sun">{site.plan.title}</h3>
                 <Timeline days={site.plan.days} />
               </article>
-              {site.sections.map((s) => (
-                <article key={s.title} className="card !bg-night">
-                  <h3 className="display text-xl text-sun">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-cream/90">{s.body}</p>
-                </article>
-              ))}
+              <article className="card !bg-night sm:col-span-2">
+                <h3 className="display text-xl text-sun">{site.stay.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-cream/90">{site.stay.body}</p>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                  {site.stay.links.map((link) => (
+                    <li key={link.href}>
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className="text-teal underline underline-offset-4">
+                        {link.label} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-4">
+                  <PhotoGallery photos={stayPhotos} />
+                </div>
+              </article>
             </div>
           </section>
 
-          <section aria-labelledby="where">
-            <p className="eyebrow">Coordinates</p>
-            <h2 id="where" className="display mt-2 text-3xl text-gold">
-              Where
+          <section aria-labelledby="watch">
+            <p className="eyebrow">Preview</p>
+            <h2 id="watch" className="display mt-2 text-3xl text-gold">
+              {site.video.title}
             </h2>
-            <div className="mt-5 space-y-8">
-              {site.locations.map((loc) => (
-                <div key={loc.name}>
-                  <h3 className="display text-xl text-sun">{loc.name}</h3>
-                  <p className="mb-3 mt-1 text-sm text-cream/90">{loc.blurb}</p>
-                  <LocationMap name={loc.name} query={loc.query} zoom={loc.zoom} />
-                </div>
-              ))}
+            <div className="mt-5">
+              <VideoEmbed youtubeId={site.video.youtubeId} title={`${site.title} video`} />
             </div>
           </section>
+
+          {/* Maps are hidden for now. To bring them back, render a
+              <LocationMap> from components/location-map for each site.locations entry. */}
 
           <section className="card text-center !border-sun">
             <h2 className="display text-3xl text-gold">{open ? "Are you in?" : "RSVPs are closed"}</h2>
