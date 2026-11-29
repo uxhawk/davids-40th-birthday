@@ -1,11 +1,12 @@
 import { render } from "@react-email/render";
 import { Resend } from "resend";
+import { site } from "@/content/site";
 import type { Email } from "@/emails/templates";
 
 export type Outgoing = Email & { to: string };
 export type SendResult = { sent: number; failed: number; logged: boolean; error?: string };
 
-const DEFAULT_FROM = "David's 40th <onboarding@resend.dev>";
+const DEFAULT_FROM = `${site.hostFullName} <onboarding@resend.dev>`;
 
 // Sends through Resend. With no RESEND_API_KEY the emails are printed to the
 // server log instead, so every flow can be exercised locally.
