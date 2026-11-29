@@ -91,7 +91,7 @@ export function reminderEmail(p: { firstName: string; rsvpUrl: string }): Email 
           Quick nudge: I haven&apos;t heard from you yet about {site.country}, {site.dateLabel}. RSVPs
           close on <strong>{site.rsvpDeadlineLabel}</strong>.
         </P>
-        <P>It takes under a minute, and a &quot;maybe&quot; is fine for now.</P>
+        <P>It takes under a minute.</P>
         <Cta href={p.rsvpUrl}>RSVP now</Cta>
         <P>— {site.host}</P>
       </Shell>

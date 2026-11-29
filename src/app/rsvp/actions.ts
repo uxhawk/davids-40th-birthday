@@ -15,7 +15,7 @@ export async function submitRsvp(_prev: RsvpState, form: FormData): Promise<Rsvp
   if (!rsvpIsOpen()) return { ok: false, message: CLOSED_MESSAGE };
 
   const status = str(form.get("status")) as Status;
-  if (!["yes", "no", "maybe"].includes(status)) {
+  if (!["yes", "no"].includes(status)) {
     return { ok: false, message: "Please choose whether you can make it." };
   }
 

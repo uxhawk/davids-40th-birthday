@@ -205,7 +205,6 @@ export async function removeGuest(_prev: ActionState, form: FormData): Promise<A
 const AUDIENCES: Record<string, (g: Guest) => boolean> = {
   pending: (g) => g.status === "pending",
   coming: (g) => g.status === "yes",
-  "coming-maybe": (g) => g.status === "yes" || g.status === "maybe",
   "not-declined": (g) => g.status !== "no",
   everyone: () => true,
 };
