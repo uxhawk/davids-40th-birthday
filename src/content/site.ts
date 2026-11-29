@@ -72,10 +72,9 @@ export const site = {
   // Accommodation card. Its photos are listed in src/content/stay-photos.ts.
   stay: {
     title: "Where We'll Stay",
-    body: "We're going for this vibe. Depending on how many people RSVP, I'll book accommodation in both Marrakech and Taghazout. It'll be something like one of these:",
-    links: [
-      { label: "Example stay 1", href: "https://www.airbnb.com/rooms/1393914233392348049" },
-      { label: "Example stay 2", href: "https://www.airbnb.com/rooms/49562196" },
+    paragraphs: [
+      "In both Marrakech and Taghazout, I’ll book accommodations for everyone, so you just need to book flights! The exact place is TBD based on RSVPs, but it’ll be a large villa (or a huge villa).",
+      "This is the vibe we’re going for.",
     ],
   },
 
