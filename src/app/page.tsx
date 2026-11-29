@@ -16,11 +16,13 @@ export default function Home() {
           {site.country} · {site.dateLabel}
         </p>
         {/* Artwork with the title laid over it. Edge to edge on phones. */}
-        <div className="relative -mx-5 mt-3 sm:mx-auto sm:max-w-xl">
+        {/* Sizes inside are in cqw (percent of the artwork's width) so the title
+            always fits the open sky inside the sun outline. */}
+        <div className="relative -mx-5 mt-3 [container-type:inline-size] sm:mx-auto sm:max-w-xl">
           <HeroSkyline className="block w-full drop-shadow-[0_0_40px_rgb(255_94_58_/_0.45)] sm:[mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" />
-          <h1 className="display absolute inset-x-0 top-[42%] text-cream drop-shadow-[0_3px_0_var(--color-night)]">
-            <span className="block text-4xl sm:text-5xl">David&apos;s</span>
-            <span className="block text-[clamp(7.5rem,39vw,9.5rem)] leading-[0.85] text-gold drop-shadow-[5px_5px_0_var(--color-rose)] sm:text-[13rem]">
+          <h1 className="display absolute inset-x-0 top-[18%] text-cream drop-shadow-[0_3px_0_var(--color-night)]">
+            <span className="block text-[7.5cqw]">David&apos;s</span>
+            <span className="block text-[25cqw] leading-[0.85] text-gold drop-shadow-[1.2cqw_1.2cqw_0_var(--color-rose)]">
               40
             </span>
           </h1>
