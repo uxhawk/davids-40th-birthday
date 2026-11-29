@@ -54,10 +54,16 @@ export default function Home() {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <article className="card !bg-night sm:col-span-2">
                 <h3 className="display text-xl text-sun">{site.intro.title}</h3>
-                <div className="mt-2 space-y-3 text-sm leading-relaxed text-cream/90">
-                  {site.intro.paragraphs.map((text) => (
-                    <p key={text}>{text}</p>
-                  ))}
+                <div className="mt-2 text-sm leading-relaxed text-cream/90">
+                  <p>{site.intro.lead}</p>
+                  <h4 className="eyebrow mt-5">{site.intro.pointsTitle}</h4>
+                  <ul className="mt-2 list-disc space-y-2 pl-5 marker:text-sun">
+                    {site.intro.points.map((point) => (
+                      <li key={point.label}>
+                        <strong className="font-medium text-gold">{point.label}:</strong> {point.text}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </article>
               <article className="card !bg-night sm:col-span-2">
