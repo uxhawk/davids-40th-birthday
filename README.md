@@ -54,7 +54,7 @@ See [`.env.example`](.env.example) for every variable.
 - You add guests on `/admin`, one at a time or by pasting a list. Nothing is emailed at that point.
 - "Send invitations" emails everyone who hasn't been invited yet, with a link to the website.
 - A guest who opens their link, or types their invited email into the form, can reply
-  yes / maybe / no and name any additional guests. Their browser remembers them, and every
+  yes or no and name any additional guests. Their browser remembers them, and every
   confirmation email carries the same personal link, so they can change their answer later
   from any device.
 - Each reply sends a confirmation to the guest and a notification to `ADMIN_EMAIL`.

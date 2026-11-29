@@ -36,7 +36,6 @@ export default async function AdminPage() {
     guests.filter((g) => g.status === s).reduce((n, g) => n + 1 + g.additionalGuests.length, 0);
   const stats: [string, number | string][] = [
     ["Coming (people)", heads("yes")],
-    ["Maybe (people)", heads("maybe")],
     ["Declined", count("no")],
     ["No reply", count("pending")],
     ["Invited", guests.filter((g) => g.invitedAt).length],
@@ -197,7 +196,6 @@ export default async function AdminPage() {
                 <select id="audience" name="audience" className="field" defaultValue="pending">
                   <option value="pending">Haven&apos;t replied</option>
                   <option value="coming">Coming</option>
-                  <option value="coming-maybe">Coming + maybe</option>
                   <option value="not-declined">Everyone except declined</option>
                   <option value="everyone">Everyone</option>
                 </select>
@@ -305,7 +303,8 @@ function GuestRow({ guest: g }: { guest: Guest }) {
               <select key={g.status} name="status" defaultValue={g.status} className="field">
                 <option value="pending">No reply yet</option>
                 <option value="yes">Coming</option>
-                <option value="maybe">Maybe</option>
+                {/* "Maybe" is no longer offered; shown only for a guest who already has it. */}
+                {g.status === "maybe" && <option value="maybe">Maybe</option>}
                 <option value="no">Can&apos;t make it</option>
               </select>
             </label>

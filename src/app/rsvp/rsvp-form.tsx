@@ -20,7 +20,6 @@ type Props = {
 
 const CHOICES = [
   { value: "yes", label: "I'm in" },
-  { value: "maybe", label: "Maybe" },
   { value: "no", label: "Can't make it" },
 ];
 
@@ -113,7 +112,7 @@ export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props
 
       <fieldset>
         <legend className="label">Can you make it?</legend>
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid gap-2 sm:grid-cols-2">
           {CHOICES.map((c) => (
             <label
               key={c.value}
