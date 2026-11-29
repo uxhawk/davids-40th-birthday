@@ -4,8 +4,6 @@ import p02 from "@/assets/stay/stay-02.webp";
 import p04 from "@/assets/stay/stay-04.webp";
 import p06 from "@/assets/stay/stay-06.webp";
 import p08 from "@/assets/stay/stay-08.webp";
-import p10 from "@/assets/stay/stay-10.webp";
-import p11 from "@/assets/stay/stay-11.webp";
 import p13 from "@/assets/stay/stay-13.webp";
 import p15 from "@/assets/stay/stay-15.webp";
 import p18 from "@/assets/stay/stay-18.webp";
@@ -33,6 +31,4 @@ export const stayPhotos: { src: StaticImageData; alt: string }[] = [
   { src: p20, alt: "Bowls of salads on a long table" },
   { src: p27, alt: "Small cactus pots on a wooden shelf" },
   { src: p21, alt: "Candle and incense at sunset" },
-  { src: p10, alt: "Framed surf photos beside a washroom door" },
-  { src: p11, alt: "Bathroom with blue patterned tile" },
 ];
