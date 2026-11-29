@@ -6,6 +6,7 @@ export const site = {
   title: "David's 40th",
   tagline: "Eight days of sun, surf and tagine on the Moroccan coast.",
   host: "David",
+  hostFullName: "David Hawkins",
   country: "Morocco",
   dateLabel: "November 13–20, 2027",
   start: new Date("2027-11-13T00:00:00Z"),

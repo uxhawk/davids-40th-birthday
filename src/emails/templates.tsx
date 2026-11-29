@@ -16,22 +16,23 @@ function rsvpFacts(guest: GuestInfo): [string, string][] {
   return rows;
 }
 
-// Sent from the admin page when a guest is first invited.
-export function invitationEmail(p: { firstName: string; rsvpUrl: string }): Email {
+// Sent from the admin page when a guest is first invited. Links to the home
+// page, so guests see the whole site before they reach the RSVP form.
+export function invitationEmail(p: { firstName: string; siteUrl: string }): Email {
   return {
     subject: `You're invited: ${site.title} in ${site.country}`,
     react: (
       <Shell preview={`${site.dateLabel}. RSVP by ${site.rsvpDeadlineLabel}.`}>
         <P>Hi {p.firstName},</P>
         <P>
-          I&apos;m turning 40 and I&apos;d love for you to be there. We&apos;re heading to{" "}
-          {site.locations[0].name}, {site.country} from {site.dateLabel}.
+          I&apos;m turning 40 and I&apos;d love for you to be there. We&apos;re heading to Marrakech and
+          Taghazout, {site.country}, {site.dateLabel}.
         </P>
         <P>
-          Details will keep landing on the site as plans firm up. For now, please let me know if you
-          can make it by <strong>{site.rsvpDeadlineLabel}</strong>.
+          The plan, where we&apos;ll stay and everything else is on the website. Have a look, then RSVP
+          there by <strong>{site.rsvpDeadlineLabel}</strong>.
         </P>
-        <Cta href={p.rsvpUrl}>RSVP now</Cta>
+        <Cta href={p.siteUrl}>See the details</Cta>
         <P>— {site.host}</P>
       </Shell>
     ),

@@ -40,7 +40,7 @@ export function Shell({ preview, children }: { preview: string; children: ReactN
           {children}
           <Hr style={{ borderColor: "#3b2f7a", margin: "28px 0 16px" }} />
           <Text style={{ color: c.muted, fontSize: 12, lineHeight: "18px", margin: 0 }}>
-            You&apos;re getting this because {site.host} invited you to his 40th birthday. Just reply to
+            You&apos;re getting this because {site.hostFullName} invited you to his 40th birthday. Just reply to
             this email if you have questions.
           </Text>
         </Container>
