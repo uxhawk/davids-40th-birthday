@@ -13,7 +13,7 @@ export function guestLink(guest: Pick<Guest, "token">) {
 }
 
 export function invitationFor(guest: Guest): Outgoing {
-  return { to: guest.email, ...invitationEmail({ firstName: guest.firstName, rsvpUrl: guestLink(guest) }) };
+  return { to: guest.email, ...invitationEmail({ firstName: guest.firstName, siteUrl: siteUrl() }) };
 }
 
 // Confirmation to the guest and a heads-up to the host.

@@ -112,7 +112,7 @@ export async function sendInvitations(_prev: ActionState, form: FormData): Promi
     const to = process.env.ADMIN_EMAIL;
     if (!to) return { ok: false, message: "Set ADMIN_EMAIL to send yourself a test." };
     const result = await sendEmails([
-      { to, ...invitationEmail({ firstName: site.host, rsvpUrl: `${siteUrl()}/rsvp` }) },
+      { to, ...invitationEmail({ firstName: site.host, siteUrl: siteUrl() }) },
     ]);
     return { ok: result.failed === 0, message: `Test to ${to}: ${describeSend(result)}` };
   }

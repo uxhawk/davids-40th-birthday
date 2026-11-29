@@ -21,7 +21,7 @@ const sampleGuest = {
 
 // Renders each email template with sample data so it can be checked in a browser.
 const previews: Record<string, () => Email> = {
-  invitation: () => invitationEmail({ firstName: sampleGuest.firstName, rsvpUrl: `${siteUrl()}/rsvp` }),
+  invitation: () => invitationEmail({ firstName: sampleGuest.firstName, siteUrl: siteUrl() }),
   confirmation: () => rsvpConfirmationEmail({ guest: sampleGuest, rsvpUrl: `${siteUrl()}/rsvp` }),
   notification: () => rsvpNotificationEmail({ guest: sampleGuest, adminUrl: `${siteUrl()}/admin` }),
   reminder: () => reminderEmail({ firstName: sampleGuest.firstName, rsvpUrl: `${siteUrl()}/rsvp` }),

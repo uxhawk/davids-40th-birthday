@@ -27,6 +27,10 @@ export default async function AdminPage() {
   const guests = await listGuests();
 
   const notInvited = guests.filter((g) => !g.invitedAt).length;
+  // Everyone who has replied, newest first.
+  const responses = guests
+    .filter((g) => g.status !== "pending")
+    .sort((a, b) => (b.respondedAt?.getTime() ?? 0) - (a.respondedAt?.getTime() ?? 0));
   const count = (s: Status) => guests.filter((g) => g.status === s).length;
   const heads = (s: Status) =>
     guests.filter((g) => g.status === s).reduce((n, g) => n + 1 + g.additionalGuests.length, 0);
@@ -64,6 +68,35 @@ export default async function AdminPage() {
           </div>
         ))}
       </dl>
+
+      <section className="mt-10">
+        <h2 className="display text-2xl text-sun">Responses ({responses.length})</h2>
+        {responses.length === 0 ? (
+          <p className="mt-3 text-sm text-mute">No RSVPs yet. They&apos;ll show up here as people reply.</p>
+        ) : (
+          <ul className="card mt-3 divide-y-2 divide-haze !p-0">
+            {responses.map((g) => (
+              <li key={g.id} className="p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-medium text-cream">{fullName(g)}</p>
+                    <p className="break-all text-xs text-mute">{g.email}</p>
+                  </div>
+                  <span className={`pill shrink-0 ${STATUS_COLOR[g.status]}`}>{STATUS_LABEL[g.status]}</span>
+                </div>
+                <p className="mt-2 text-sm text-cream/90">
+                  <span className="label !mb-0 !inline">Additional guests </span>
+                  {g.status !== "no" && g.additionalGuests.length > 0
+                    ? `${g.additionalGuests.length}: ${g.additionalGuests.join(", ")}`
+                    : "None"}
+                </p>
+                {g.note && <p className="mt-1 text-sm text-cream/90">&ldquo;{g.note}&rdquo;</p>}
+                <p className="mt-1 text-xs text-mute">Replied {day(g.respondedAt)}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section className="mt-10">
         <h2 className="display text-2xl text-sun">Add guests</h2>
@@ -120,7 +153,7 @@ export default async function AdminPage() {
             {notInvited} <span className="text-base text-mute">of {guests.length} not invited yet</span>
           </p>
           <p className="mt-2 text-sm text-mute">
-            Emails the invitation, with a personal RSVP link, to everyone who hasn&apos;t been sent one.
+            Emails the invitation, with a link to the website, to everyone who hasn&apos;t been sent one.
             People already invited are skipped, so it is safe to use again after adding more guests.{" "}
             <a className="underline" href="/admin/emails/invitation" target="_blank">
               Preview the invitation
