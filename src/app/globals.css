@@ -139,28 +139,6 @@ body {
     color: var(--color-mute);
   }
 
-  /* Striped setting sun. */
-  .retro-sun {
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: linear-gradient(180deg, var(--color-gold) 0%, var(--color-sun) 48%, var(--color-rose) 100%);
-    mask-image: linear-gradient(
-      180deg,
-      #000 0 52%,
-      transparent 52% 54.5%,
-      #000 54.5% 62%,
-      transparent 62% 65.5%,
-      #000 65.5% 72%,
-      transparent 72% 76.5%,
-      #000 76.5% 82%,
-      transparent 82% 87.5%,
-      #000 87.5% 91%,
-      transparent 91% 97%,
-      #000 97%
-    );
-    filter: drop-shadow(0 0 40px rgb(255 94 58 / 0.45));
-  }
-
   .pill {
     display: inline-block;
     padding: 0.15rem 0.65rem;

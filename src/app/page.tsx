@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Countdown } from "@/components/countdown";
+import { HeroSkyline } from "@/components/hero-skyline";
 import { LocationMap } from "@/components/location-map";
 import { Timeline } from "@/components/timeline";
 import { rsvpIsOpen, site } from "@/content/site";
@@ -10,17 +11,20 @@ export default function Home() {
   const open = rsvpIsOpen();
   return (
     <main>
-      <section className="relative isolate overflow-hidden px-5 pt-14 text-center">
-        <div className="retro-sun absolute left-1/2 top-24 -z-10 w-[min(88vw,26rem)] -translate-x-1/2" aria-hidden />
+      <section className="relative overflow-hidden px-5 pt-14 text-center">
         <p className="eyebrow">
           {site.country} · {site.dateLabel}
         </p>
-        <h1 className="display mt-40 text-cream drop-shadow-[0_3px_0_var(--color-night)]">
-          <span className="block text-4xl sm:text-5xl">David&apos;s</span>
-          <span className="block text-[9.5rem] leading-[0.85] text-gold drop-shadow-[5px_5px_0_var(--color-rose)] sm:text-[13rem]">
-            40
-          </span>
-        </h1>
+        {/* Artwork with the title laid over it. Edge to edge on phones. */}
+        <div className="relative -mx-5 mt-3 sm:mx-auto sm:max-w-xl">
+          <HeroSkyline className="block w-full drop-shadow-[0_0_40px_rgb(255_94_58_/_0.45)] sm:[mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" />
+          <h1 className="display absolute inset-x-0 top-[42%] text-cream drop-shadow-[0_3px_0_var(--color-night)]">
+            <span className="block text-4xl sm:text-5xl">David&apos;s</span>
+            <span className="block text-[clamp(7.5rem,39vw,9.5rem)] leading-[0.85] text-gold drop-shadow-[5px_5px_0_var(--color-rose)] sm:text-[13rem]">
+              40
+            </span>
+          </h1>
+        </div>
         <p className="mx-auto mt-6 max-w-sm text-lg text-cream">{site.tagline}</p>
         <div className="mt-4">
           <Countdown to={site.start.toISOString()} />
