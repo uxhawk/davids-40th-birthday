@@ -66,7 +66,7 @@ export function HeroSkyline({ className }: { className?: string }) {
             <rect x="73" y="82" width="18" height="40" />
             {merlons(73, 91, 82, 6, 5)}
             <path d="M75 78 Q82 54 89 78 Z" />
-            <rect x="81.2" y="34" width="1.6" height="26" />
+            <rect x="81.2" y="34" width="1.6" height="35" />
             <circle cx="82" cy="56" r="3.6" />
             <circle cx="82" cy="47" r="2.8" />
             <circle cx="82" cy="39.5" r="2" />
@@ -78,14 +78,14 @@ export function HeroSkyline({ className }: { className?: string }) {
             {/* Domed shrine */}
             <rect x="252" y={BASE - 66} width="62" height="70" />
             <path d={`M254 ${BASE - 66} Q256 ${BASE - 104} 283 ${BASE - 116} Q310 ${BASE - 104} 312 ${BASE - 66} Z`} />
-            <rect x="282.2" y={BASE - 134} width="1.6" height="20" />
+            <rect x="282.2" y={BASE - 134} width="1.6" height="22" />
             <circle cx="283" cy={BASE - 122} r="2.6" />
             {/* Second minaret */}
             <rect x="328" y="166" width="26" height={BASE - 166} />
             {merlons(328, 354, 166, 6, 5)}
             <rect x="336" y="144" width="10" height="24" />
             <path d="M336 144 Q341 128 346 144 Z" />
-            <rect x="340.3" y="118" width="1.4" height="14" />
+            <rect x="340.3" y="118" width="1.4" height="21" />
             <circle cx="341" cy="127" r="2.2" />
             {/* Right house */}
             <rect x="358" y={BASE - 40} width="42" height="46" />
