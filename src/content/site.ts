@@ -32,11 +32,16 @@ export const site = {
   // Opening note from the host, shown as the first card on the home page.
   intro: {
     title: "Party Wave",
-    paragraphs: [
-      "I'm turning 40 in November and would love for you to celebrate with me!",
-      "Why Morocco? I endlessly mind-surf and daydream about finding waves in new countries. I've never been, but Morocco's food, nature, and culture have always appealed to me.",
-      "In a place blessed with right-hand point breaks, art, shopping, history, delicious food, and relaxing landscapes, it has something for everyone.",
-      "Not a surfer? No problem! I'll hire surf instructors so in addition to tagine and shisha, we can share some waves!",
+    lead: "My 40th birthday is November 2027 and I want to celebrate with you in Morocco! This trip is about combining good company, amazing food, new culture, and right hand point breaks 🤙🏻",
+    pointsTitle: "Why Morocco",
+    points: [
+      {
+        label: "The Surf",
+        text: "Endless right-hand point breaks, and if you don't surf, I'm hiring instructors so we can all share some waves together.",
+      },
+      { label: "The Food", text: "Plenty of tagine, local flavors, and relaxing over shisha." },
+      { label: "The Culture & History", text: "Incredible art, vibrant shopping, and rich history to explore." },
+      { label: "The Vibe", text: "Stunning, relaxing landscapes with something for everyone to enjoy." },
     ],
   },
 
