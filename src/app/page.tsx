@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Countdown } from "@/components/countdown";
 import { LocationMap } from "@/components/location-map";
+import { Timeline } from "@/components/timeline";
 import { rsvpIsOpen, site } from "@/content/site";
 
 export const dynamic = "force-dynamic";
@@ -46,14 +47,18 @@ export default function Home() {
             <h2 id="brief" className="display mt-2 text-3xl text-gold">
               The details
             </h2>
-            <div className="mt-5 grid gap-4 sm:grid-cols-3">
-              <article className="card !bg-night sm:col-span-3">
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <article className="card !bg-night sm:col-span-2">
                 <h3 className="display text-xl text-sun">{site.intro.title}</h3>
                 <div className="mt-2 space-y-3 text-sm leading-relaxed text-cream/90">
                   {site.intro.paragraphs.map((text) => (
                     <p key={text}>{text}</p>
                   ))}
                 </div>
+              </article>
+              <article className="card !bg-night sm:col-span-2">
+                <h3 className="display text-xl text-sun">{site.plan.title}</h3>
+                <Timeline days={site.plan.days} />
               </article>
               {site.sections.map((s) => (
                 <article key={s.title} className="card !bg-night">

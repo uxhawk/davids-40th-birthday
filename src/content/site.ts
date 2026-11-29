@@ -1,5 +1,7 @@
 // All party content lives here so it can be filled in without touching layout code.
 
+import type { TimelineDay } from "@/components/timeline";
+
 export const site = {
   title: "David's 40th",
   tagline: "Nine days of sun, surf and tagine on the Moroccan coast.",
@@ -38,15 +40,33 @@ export const site = {
     ],
   },
 
+  // Day-by-day itinerary, shown as a timeline in "The plan" card.
+  // Icons: arrive, art, drive, explore, surf, birthday, dinner, depart.
+  plan: {
+    title: "The plan",
+    days: [
+      { date: "2027-11-13", icon: "arrive", title: "Arrive in Marrakech", detail: "Land, check in and settle into the city." },
+      { date: "2027-11-14", icon: "art", title: "Marrakech", detail: "A full day of art, eating and sightseeing." },
+      { date: "2027-11-15", icon: "drive", title: "Drive to Taghazout", detail: "Head down to the coast and settle in." },
+      { date: "2027-11-16", icon: "explore", title: "Explore Taghazout", detail: "Wander the town, shop, and relax on the beach." },
+      { date: "2027-11-17", icon: "surf", title: "Surf lessons", detail: "Instructors for everyone, first-timers included." },
+      {
+        date: "2027-11-18",
+        icon: "birthday",
+        title: "Surf + birthday dinner",
+        detail: "More surf lessons, then the official birthday dinner with a private chef.",
+        highlight: true,
+      },
+      { date: "2027-11-19", icon: "dinner", title: "Free surf + dinner in town", detail: "Surf on your own schedule, then dinner out together." },
+      { date: "2027-11-20", icon: "depart", title: "Check out", detail: "Pack up and head home." },
+    ] satisfies TimelineDay[],
+  },
+
   // Placeholder sections for the home page.
   sections: [
     {
-      title: "The plan",
-      body: "Itinerary coming soon. Expect beach days, long dinners and one big night.",
-    },
-    {
       title: "Getting there",
-      body: "Fly into Agadir (AGA). Taghazout is about 45 minutes by car. Details to follow.",
+      body: "Fly into Marrakech (RAK). We drive down to Taghazout together on the 15th. Details to follow.",
     },
     {
       title: "Where to stay",
