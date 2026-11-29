@@ -72,7 +72,10 @@ export const site = {
   // Accommodation card. Its photos are listed in src/content/stay-photos.ts.
   stay: {
     title: "Where We'll Stay",
-    body: "We're going for this vibe. Depending on how many people RSVP, I'll book accommodation in both Marrakech and Taghazout. It'll be something like this:",
+    paragraphs: [
+      "In both Marrakech and Taghazout, I’ll book accommodations for everyone, so you just need to book flights! The exact place is TBD based on RSVPs, but it’ll be a large villa (or a huge villa).",
+      "This is the vibe we’re going for.",
+    ],
   },
 
   // Video shown on the home page (the part of a YouTube link after "youtu.be/").

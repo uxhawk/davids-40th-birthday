@@ -76,7 +76,11 @@ export default function Home() {
               </article>
               <article className="card !bg-night sm:col-span-2">
                 <h3 className="display text-xl text-sun">{site.stay.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream/90">{site.stay.body}</p>
+                <div className="mt-2 space-y-3 text-sm leading-relaxed text-cream/90">
+                  {site.stay.paragraphs.map((text) => (
+                    <p key={text}>{text}</p>
+                  ))}
+                </div>
                 <div className="mt-4">
                   <PhotoGallery photos={stayPhotos} />
                 </div>
