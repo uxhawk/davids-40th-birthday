@@ -175,6 +175,7 @@ export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }
             <select
               id="count"
               className="field"
+              aria-describedby="count-help"
               value={names.length}
               onChange={(e) => setCount(Number(e.target.value))}
             >
@@ -184,6 +185,9 @@ export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }
                 </option>
               ))}
             </select>
+            <p id="count-help" className="mt-1.5 text-sm text-mute">
+              Kiddos are welcome!
+            </p>
           </div>
           {names.map((name, i) => (
             <div key={i}>
