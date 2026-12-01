@@ -54,6 +54,12 @@ export function rsvpConfirmationEmail(p: { guest: GuestInfo; rsvpUrl: string }):
         <P>Hi {p.guest.firstName},</P>
         <P>{opening}</P>
         <Facts rows={rsvpFacts(p.guest)} />
+        {p.guest.status !== "no" && (
+          <P>
+            I&apos;ll send updates when the RSVP window closes, when we book lodging, and when we&apos;re
+            setting plans for airport transfers.
+          </P>
+        )}
         <P>
           You can change your response until {site.rsvpDeadlineLabel} using your personal link below.
         </P>
