@@ -14,6 +14,8 @@ type Props = {
     additionalGuests: string[];
     note: string;
   } | null;
+  // Short line shown above the fields.
+  intro: string;
   maxAdditionalGuests: number;
   turnstileSiteKey?: string;
 };
@@ -23,7 +25,7 @@ const CHOICES = [
   { value: "no", label: "Can't make it" },
 ];
 
-export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props) {
+export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }: Props) {
   const [state, action, pending] = useActionState<RsvpState, FormData>(submitRsvp, null);
   // Fields are controlled so nothing the guest typed is lost if the save fails.
   const [firstName, setFirstName] = useState(guest?.firstName ?? "");
@@ -35,6 +37,14 @@ export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props
   const captcha = useRef<TurnstileInstance>(null);
   const [, startTransition] = useTransition();
 
+  // After a successful save, or for a guest who has already replied, the form
+  // is tucked away behind an "Update RSVP" button. `reopened` remembers which
+  // saved state the guest chose to edit from, so the next save tucks it away again.
+  const responded = Boolean(guest && guest.status !== "pending");
+  const [reopened, setReopened] = useState<RsvpState | "initial" | undefined>(undefined);
+  const showForm =
+    state && !state.ok ? true : state?.ok ? reopened === state : responded ? reopened === "initial" : true;
+
   // A captcha token is single-use, so get a fresh one after every attempt.
   useEffect(() => {
     if (state) captcha.current?.reset();
@@ -42,6 +52,22 @@ export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props
 
   const setCount = (n: number) =>
     setNames((prev) => Array.from({ length: n }, (_, i) => prev[i] ?? ""));
+
+  if (!showForm) {
+    return (
+      <div className="space-y-4 text-center">
+        {state?.ok && (
+          <p role="status" className="rounded-xl border-2 border-teal px-4 py-3 text-sm text-teal">
+            {state.message}
+          </p>
+        )}
+        <p className="text-cream">I&apos;ll be in touch with updates!</p>
+        <button type="button" className="btn w-full" onClick={() => setReopened(state ?? "initial")}>
+          Update RSVP
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form
@@ -55,6 +81,7 @@ export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props
       }}
       className="space-y-5"
     >
+      <p className="text-sm text-mute">{intro}</p>
       {guest ? (
         <div>
           <span className="label">Email</span>
@@ -191,19 +218,14 @@ export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props
         <Turnstile ref={captcha} siteKey={turnstileSiteKey} options={{ theme: "dark", size: "flexible" }} />
       )}
 
-      {state && (
-        <p
-          role="status"
-          className={`rounded-xl border-2 px-4 py-3 text-sm ${
-            state.ok ? "border-teal text-teal" : "border-rose text-[#ff9cc4]"
-          }`}
-        >
+      {state && !state.ok && (
+        <p role="status" className="rounded-xl border-2 border-rose px-4 py-3 text-sm text-[#ff9cc4]">
           {state.message}
         </p>
       )}
 
       <button type="submit" className="btn w-full" disabled={pending}>
-        {pending ? "Sending…" : guest && guest.status !== "pending" ? "Update RSVP" : "Send RSVP"}
+        {pending ? "Sending…" : responded ? "Update RSVP" : "Send RSVP"}
       </button>
     </form>
   );
