@@ -63,7 +63,7 @@ export function RsvpForm({ guest, maxAdditionalGuests, turnstileSiteKey }: Props
       ) : (
         <div>
           <label className="label" htmlFor="email">
-            Email your invitation was sent to
+            Email
           </label>
           <input
             id="email"
