@@ -118,7 +118,8 @@ export async function sendInvitations(_prev: ActionState, form: FormData): Promi
   }
 
   if (form.get("confirm") !== "on") return { ok: false, message: "Tick the box to confirm." };
-  const waiting = (await listGuests()).filter((g) => !g.invitedAt);
+  // People who already replied on the site don't need an invitation.
+  const waiting = (await listGuests()).filter((g) => !g.invitedAt && g.status === "pending");
   if (waiting.length === 0) return { ok: false, message: "Everyone on the list has already been invited." };
 
   // Send in batches and mark each batch as invited straight away, so a failure
@@ -237,8 +238,9 @@ export async function sendBroadcast(_prev: ActionState, form: FormData): Promise
     return { ok: result.failed === 0, message: `Test to ${to}: ${describeSend(result)}` };
   }
 
-  // Only guests who have actually been invited should hear about the party.
-  const recipients = (await listGuests()).filter((g) => g.invitedAt && filter(g));
+  // Everyone we can reasonably contact: people who were sent an invitation, or
+  // who RSVPed on the site themselves. Guests added quietly and never invited are skipped.
+  const recipients = (await listGuests()).filter((g) => (g.invitedAt || g.respondedAt) && filter(g));
   if (recipients.length === 0) return { ok: false, message: "Nobody matches that audience." };
   const messages: Outgoing[] = recipients.map((g) => ({ to: g.email, ...build(g) }));
   const result = await sendEmails(messages);

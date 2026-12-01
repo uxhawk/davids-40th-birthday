@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { rsvpIsOpen, site } from "@/content/site";
 import { currentGuest, rememberGuest } from "@/lib/auth";
-import { cleanNames, getGuestByEmail, isValidEmail, updateGuest, type Status } from "@/lib/guests";
+import { cleanNames, createGuest, getGuestByEmail, isValidEmail, updateGuest, type Status } from "@/lib/guests";
 import { CLOSED_MESSAGE, sendRsvpEmails } from "@/lib/notify";
 import { verifyCaptcha } from "@/lib/turnstile";
 
@@ -23,23 +23,18 @@ export async function submitRsvp(_prev: RsvpState, form: FormData): Promise<Rsvp
     return { ok: false, message: "Captcha check failed. Please try again." };
   }
 
-  // A returning browser is identified by its cookie; otherwise match on email.
-  let guest = await currentGuest();
-  if (!guest) {
-    const email = str(form.get("email"));
-    if (!isValidEmail(email)) return { ok: false, message: "Please enter a valid email address." };
-    guest = await getGuestByEmail(email);
-    if (!guest) {
-      return {
-        ok: false,
-        message: `That email isn't on the guest list. Use the address your invitation was sent to, or contact ${site.host}.`,
-      };
-    }
-  }
-
   const firstName = str(form.get("firstName")).slice(0, 80);
   const lastName = str(form.get("lastName")).slice(0, 80);
   if (!firstName) return { ok: false, message: "Please enter your first name." };
+
+  // A returning browser is identified by its cookie; otherwise match on email.
+  // Anyone can RSVP: an email we haven't seen before is added to the guest list.
+  let guest = await currentGuest();
+  if (!guest) {
+    const email = str(form.get("email")).slice(0, 200);
+    if (!isValidEmail(email)) return { ok: false, message: "Please enter a valid email address." };
+    guest = (await getGuestByEmail(email)) ?? (await createGuest({ firstName, lastName, email }));
+  }
 
   let additionalGuests: string[] = [];
   if (status !== "no") {

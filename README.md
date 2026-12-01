@@ -1,13 +1,13 @@
 # David's 40th · Morocco 2027
 
-Invite-only RSVP site for David's 40th birthday in Marrakech and Taghazout, Morocco (November 13–20, 2027).
+RSVP site for David's 40th birthday in Marrakech and Taghazout, Morocco (November 13–20, 2027).
 
 ## What's here
 
 | Route | What it does |
 | --- | --- |
 | `/` | Home page: hero, placeholder details, Google Map of each location |
-| `/rsvp` | RSVP form (captcha-protected). Only invited emails can reply. Locks after the deadline. |
+| `/rsvp` | RSVP form (captcha-protected). Open to anyone with the link. Locks after the deadline. |
 | `/r/<token>` | Personal link from emails. Remembers the guest in a cookie and opens their RSVP. |
 | `/admin` | Password-protected: stats, send invitations, edit or add RSVPs, send reminders and updates, CSV export |
 | `/admin/emails/<name>` | Preview of each email template (`invitation`, `confirmation`, `notification`, `reminder`, `update`) |
@@ -53,7 +53,8 @@ See [`.env.example`](.env.example) for every variable.
 
 - You add guests on `/admin`, one at a time or by pasting a list. Nothing is emailed at that point.
 - "Send invitations" emails everyone who hasn't been invited yet, with a link to the website.
-- A guest who opens their link, or types their invited email into the form, can reply
+- Anyone with the site link can RSVP by entering their name and email; new emails are added
+  to the guest list automatically. A guest can reply
   yes or no and name any additional guests. Their browser remembers them, and every
   confirmation email carries the same personal link, so they can change their answer later
   from any device.

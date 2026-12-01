@@ -26,7 +26,8 @@ export default async function AdminPage() {
   if (!(await isAdmin())) redirect("/admin/login");
   const guests = await listGuests();
 
-  const notInvited = guests.filter((g) => !g.invitedAt).length;
+  // Guests still waiting for an invitation. People who RSVPed on the site themselves don't need one.
+  const notInvited = guests.filter((g) => !g.invitedAt && g.status === "pending").length;
   // Everyone who has replied, newest first.
   const responses = guests
     .filter((g) => g.status !== "pending")
@@ -153,7 +154,7 @@ export default async function AdminPage() {
           </p>
           <p className="mt-2 text-sm text-mute">
             Emails the invitation, with a link to the website, to everyone who hasn&apos;t been sent one.
-            People already invited are skipped, so it is safe to use again after adding more guests.{" "}
+            People already invited, or who have already RSVPed, are skipped, so it is safe to use again after adding more guests.{" "}
             <a className="underline" href="/admin/emails/invitation" target="_blank">
               Preview the invitation
             </a>
@@ -191,7 +192,7 @@ export default async function AdminPage() {
               </div>
               <div>
                 <label className="label" htmlFor="audience">
-                  Send to (invited guests only)
+                  Send to
                 </label>
                 <select id="audience" name="audience" className="field" defaultValue="pending">
                   <option value="pending">Haven&apos;t replied</option>
@@ -263,7 +264,11 @@ function GuestRow({ guest: g }: { guest: Guest }) {
           </span>
           <span className="shrink-0 text-right">
             <span className={`pill ${STATUS_COLOR[g.status]}`}>{STATUS_LABEL[g.status]}</span>
-            {!g.invitedAt && <span className="mt-1 block text-[0.65rem] uppercase tracking-wider text-mute">Not invited</span>}
+            {!g.invitedAt && (
+              <span className="mt-1 block text-[0.65rem] uppercase tracking-wider text-mute">
+                {g.status === "pending" ? "Not invited" : "Signed up on site"}
+              </span>
+            )}
           </span>
         </summary>
 
