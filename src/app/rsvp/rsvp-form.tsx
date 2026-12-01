@@ -143,6 +143,7 @@ export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }
 
       <fieldset>
         <legend className="label">Can you make it?</legend>
+        <p className="mb-2 text-sm text-mute">Kiddos welcome!</p>
         <div className="grid gap-2 sm:grid-cols-2">
           {CHOICES.map((c) => (
             <label
@@ -175,7 +176,6 @@ export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }
             <select
               id="count"
               className="field"
-              aria-describedby="count-help"
               value={names.length}
               onChange={(e) => setCount(Number(e.target.value))}
             >
@@ -185,9 +185,6 @@ export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }
                 </option>
               ))}
             </select>
-            <p id="count-help" className="mt-1.5 text-sm text-mute">
-              Kiddos are welcome!
-            </p>
           </div>
           {names.map((name, i) => (
             <div key={i}>
