@@ -36,12 +36,12 @@ export default async function RsvpPage() {
       <section className="card mt-6">
         {open ? (
           <>
-            <p className="mb-5 text-sm text-mute">
-              {responded
-                ? `Plans changed? Update your answer any time before ${site.rsvpDeadlineLabel}.`
-                : `Please reply by ${site.rsvpDeadlineLabel}. You can change your answer until then.`}
-            </p>
             <RsvpForm
+              intro={
+                responded
+                  ? `Plans changed? Update your answer any time before ${site.rsvpDeadlineLabel}.`
+                  : `Please reply by ${site.rsvpDeadlineLabel}. You can change your answer until then.`
+              }
               guest={
                 guest && {
                   firstName: guest.firstName,
