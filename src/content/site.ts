@@ -80,7 +80,11 @@ export const site = {
   },
 
   // Video shown on the home page (the part of a YouTube link after "youtu.be/").
-  video: { youtubeId: "CkPJ5J52UZM", title: "Watch" },
+  video: {
+    youtubeId: "CkPJ5J52UZM",
+    title: "Watch",
+    blurb: "This is one of the point breaks I hope to shred! Take a look and build the stoke 🤙🏻",
+  },
 };
 
 export function rsvpIsOpen(now: Date = new Date()) {

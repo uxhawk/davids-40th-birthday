@@ -14,6 +14,30 @@ function merlons(x0: number, x1: number, y: number, step: number, h: number) {
   return out;
 }
 
+function Palm({ x, y, h, s }: { x: number; y: number; h: number; s: number }) {
+  const top = y - h;
+  const fronds: [number, number][] = [
+    [-34, 14],
+    [34, 14],
+    [-26, -6],
+    [26, -6],
+    [-12, 22],
+    [12, 22],
+  ];
+  return (
+    <g fill="none" stroke="#fff" strokeLinecap="round">
+      <path d={`M${x} ${y} q ${-8 * s} ${-h / 2} 0 ${-h}`} strokeWidth={5 * s} />
+      {fronds.map(([dx, dy]) => (
+        <path
+          key={`${dx}-${dy}`}
+          d={`M${x} ${top} q ${dx * s * 0.5} ${(dy - 14) * s} ${dx * s} ${dy * s}`}
+          strokeWidth={4 * s}
+        />
+      ))}
+    </g>
+  );
+}
+
 // Round-topped window or doorway, cut out of the buildings.
 function Arch({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   return <path d={`M${x} ${y} v${-(h - w / 2)} a${w / 2} ${w / 2} 0 0 1 ${w} 0 v${h - w / 2} z`} fill="#000" />;
@@ -66,6 +90,8 @@ export function HeroSkyline({ className }: { className?: string }) {
             {/* Right house */}
             <rect x="358" y={BASE - 40} width="42" height="46" />
           </g>
+
+          <Palm x={384} y={BASE - 40} h={56} s={0.8} />
 
           {/* Windows and doors */}
           <Arch x={77} y={170} w={10} h={22} />

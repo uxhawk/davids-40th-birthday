@@ -93,6 +93,7 @@ export default function Home() {
             <h2 id="watch" className="display mt-2 text-3xl text-gold">
               {site.video.title}
             </h2>
+            <p className="mt-2 text-sm leading-relaxed text-cream/90">{site.video.blurb}</p>
             <div className="mt-5">
               <VideoEmbed youtubeId={site.video.youtubeId} title={`${site.title} video`} />
             </div>
