@@ -1,6 +1,7 @@
 "use client";
 
 import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
+import Link from "next/link";
 import { useActionState, useEffect, useRef, useState, useTransition } from "react";
 import { submitRsvp, type RsvpState } from "./actions";
 
@@ -65,6 +66,9 @@ export function RsvpForm({ guest, intro, maxAdditionalGuests, turnstileSiteKey }
         <button type="button" className="btn w-full" onClick={() => setReopened(state ?? "initial")}>
           Update RSVP
         </button>
+        <Link href="/" className="btn btn-quiet w-full">
+          Return home
+        </Link>
       </div>
     );
   }
