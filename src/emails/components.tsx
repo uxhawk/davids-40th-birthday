@@ -13,20 +13,23 @@ import {
 import type { ReactNode } from "react";
 import { site } from "@/content/site";
 
-// Emails use a light, warm palette on purpose. Mail apps in dark mode recolor
-// emails themselves, and a dark design comes out washed-out and inverted; a
-// light one stays readable whether or not the app flips it.
+// Emails use a light layout on purpose. Mail apps in dark mode recolor emails
+// themselves, and a dark design comes out washed-out and inverted; a light one
+// stays readable whether or not the app flips it. Every color here is from the
+// site's palette (see globals.css); teal and the pale mute are left out because
+// they are too faint on a light background.
 const c = {
-  page: "#f6ead2",
-  card: "#fffaf0",
-  inset: "#fdeecf",
-  rule: "#ecd9b4",
-  text: "#2a2140",
-  muted: "#6b6385",
-  heading: "#e2472a",
-  label: "#0b7d70",
-  button: "#ff5e3a",
-  buttonText: "#150f2e",
+  page: "#fff3dc", // cream
+  card: "#fff3dc", // cream
+  inset: "#ffe9b0", // pale gold (the site's warm star color)
+  rule: "#ffc247", // gold
+  text: "#150f2e", // night
+  muted: "#3b2f7a", // haze
+  heading: "#ff5e3a", // sun
+  label: "#3b2f7a", // haze
+  button: "#ff5e3a", // sun
+  buttonText: "#150f2e", // night
+  stripes: ["#ffc247", "#ff5e3a", "#ff2e88"], // gold, sun, rose
 };
 
 export function Shell({ preview, children }: { preview: string; children: ReactNode }) {
@@ -38,7 +41,15 @@ export function Shell({ preview, children }: { preview: string; children: ReactN
       </Head>
       <Preview>{preview}</Preview>
       <Body style={{ backgroundColor: c.page, margin: 0, padding: "24px 12px", fontFamily: "Helvetica, Arial, sans-serif" }}>
-        <Container style={{ maxWidth: 520, backgroundColor: c.card, borderRadius: 20, border: `2px solid ${c.button}`, padding: "32px 28px" }}>
+        <Container style={{ maxWidth: 520, backgroundColor: c.card, borderRadius: 20, border: `3px solid ${c.text}`, padding: "28px 28px 32px" }}>
+          {/* Sunset stripes, echoing the water lines in the site's hero. */}
+          <Section style={{ margin: "0 0 22px" }}>
+            {c.stripes.map((color) => (
+              <div key={color} style={{ backgroundColor: color, height: 6, borderRadius: 3, marginBottom: 4, lineHeight: "6px", fontSize: 1 }}>
+                &nbsp;
+              </div>
+            ))}
+          </Section>
           <Text style={{ color: c.label, fontSize: 11, letterSpacing: 2, textTransform: "uppercase", margin: 0, fontFamily: "Courier New, monospace" }}>
             {site.country} · {site.dateLabel}
           </Text>
@@ -66,7 +77,7 @@ export function Cta({ href, children }: { href: string; children: ReactNode }) {
     <Section style={{ margin: "24px 0 8px" }}>
       <Button
         href={href}
-        style={{ backgroundColor: c.button, color: c.buttonText, fontWeight: 700, fontSize: 16, padding: "14px 26px", borderRadius: 999 }}
+        style={{ backgroundColor: c.button, color: c.buttonText, fontWeight: 700, fontSize: 16, padding: "14px 26px", borderRadius: 999, border: `2px solid ${c.text}` }}
       >
         {children}
       </Button>
