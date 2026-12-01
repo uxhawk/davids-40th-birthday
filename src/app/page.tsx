@@ -27,8 +27,14 @@ export default async function Home() {
           <HeroSkyline className="block w-full drop-shadow-[0_0_40px_rgb(255_94_58_/_0.45)] sm:[mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]" />
           <h1 className="display absolute inset-x-0 top-[18%] text-cream drop-shadow-[0_3px_0_var(--color-night)]">
             <span className="block text-[7.5cqw]">David&apos;s</span>
-            <span className="block text-[25cqw] leading-[0.85] text-gold drop-shadow-[1.2cqw_1.2cqw_0_var(--color-rose)]">
-              40
+            <span className="block text-[25cqw] leading-[0.85] text-gold">
+              {/* The "th" hangs off the top right so the 40 stays centered. */}
+              <span className="relative inline-block">
+                <span className="drop-shadow-[1.2cqw_1.2cqw_0_var(--color-rose)]">40</span>
+                <span className="absolute left-full top-[0.06em] ml-[0.03em] text-[0.27em] leading-none drop-shadow-[0.45cqw_0.45cqw_0_var(--color-rose)]">
+                  th
+                </span>
+              </span>
             </span>
           </h1>
         </div>
