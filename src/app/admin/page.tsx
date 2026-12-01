@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { rsvpIsOpen, site } from "@/content/site";
 import { isAdmin } from "@/lib/auth";
@@ -53,11 +54,16 @@ export default async function AdminPage() {
             RSVPs {rsvpIsOpen() ? "close" : "closed"} {site.rsvpDeadlineLabel}. You can always edit here.
           </p>
         </div>
-        <form action={logout}>
-          <button type="submit" className="btn btn-quiet whitespace-nowrap">
-            Sign out
-          </button>
-        </form>
+        <div className="flex shrink-0 flex-col items-stretch gap-2">
+          <Link href="/" className="btn btn-quiet whitespace-nowrap">
+            ← Main site
+          </Link>
+          <form action={logout}>
+            <button type="submit" className="btn btn-quiet w-full whitespace-nowrap">
+              Sign out
+            </button>
+          </form>
+        </div>
       </div>
 
       <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">

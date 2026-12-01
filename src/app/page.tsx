@@ -6,10 +6,13 @@ import { Timeline } from "@/components/timeline";
 import { VideoEmbed } from "@/components/video-embed";
 import { rsvpIsOpen, site } from "@/content/site";
 import { stayPhotos } from "@/content/stay-photos";
+import { isAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export default function Home() {
+export default async function Home() {
+  // Only the signed-in host sees the admin button; guests never do.
+  const admin = await isAdmin();
   const open = rsvpIsOpen();
   return (
     <main>
@@ -118,6 +121,13 @@ export default function Home() {
 
       <footer className="bg-dusk px-5 pb-10 text-center font-mono text-[0.7rem] uppercase tracking-widest text-mute">
         {site.title} · {site.country} {site.start.getUTCFullYear()}
+        {admin && (
+          <div className="mt-6">
+            <Link href="/admin" className="btn btn-quiet">
+              View admin
+            </Link>
+          </div>
+        )}
       </footer>
     </main>
   );
